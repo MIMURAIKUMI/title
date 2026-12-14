@@ -1057,33 +1057,63 @@
     opacity:1;
   }
 
-  /* ▼ 「SHOP」タブ：BASEショップへの案内 ▼ */
-  .shop-panel{ padding:0 24px; }
-  .shop-card{
-    max-width:520px;
+  /* ▼ 「Shop」タブ：BASE（3Dプリンター雑貨）と BOOTH（作品関連グッズ）の2択 ▼ */
+  .shop-panel{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:20px;
+    max-width:720px;
     margin:0 auto;
+    padding:0 24px;
+    box-sizing:border-box;
+  }
+  .shop-card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    padding:28px 20px 24px;
+    background:#FFFFFF;
+    border:2px solid #F6D3E6;
+    border-radius:24px;
+    color:var(--text);
     text-align:center;
+    text-decoration:none;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .shop-card:hover,
+  .shop-card:focus-visible{
+    transform:translateY(-3px);
+    border-color:var(--accent);
+  }
+  .shop-platform{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.16em;
+    color:#9A9A9A;
   }
   .shop-name{
-    margin:0 0 14px;
-    font-size:1rem;
+    font-size:1.05rem;
     font-weight:600;
-    letter-spacing:.04em;
-    word-break:break-all;
-  }
-  .shop-name a{
+    letter-spacing:.06em;
     color:var(--accent);
-    text-decoration:underline;
-    text-underline-offset:4px;
+  }
+  .shop-desc{
+    font-size:.8rem;
+    line-height:1.8;
   }
   .shop-desc .nowrap{ white-space:nowrap; }
-  .shop-name a:hover,
-  .shop-name a:focus-visible{ opacity:.75; }
-  .shop-desc{
-    margin:0 0 26px;
-    font-size:.85rem;
-    line-height:1.9;
-    color:var(--text);
+  .shop-url{
+    margin-top:auto;
+    padding-top:6px;
+    font-size:.75rem;
+    color:var(--accent);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    word-break:break-all;
+  }
+  @media (max-width:600px){
+    .shop-panel{ grid-template-columns:1fr; gap:14px; }
   }
 
   /* ▼ 「App」タブ：MyTIMECAT 紹介パネル ▼
@@ -1422,7 +1452,8 @@
     "https://www.instagram.com/mim_crt/",
     "https://x.com/_mim_crt_",
     "https://www.youtube.com/@mim-crt",
-    "https://shop.mim-crt.com/"
+    "https://shop.mim-crt.com/",
+    "https://mim-crt.booth.pm/"
   ],
   "email": "contact@mim-crt.com"
 }
@@ -1683,15 +1714,23 @@
   </section>
 
   <section class="tab-panel" id="panel-shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
-    <p class="panel-lead" data-en="Original goods made with 3DCG modeling, sold through my BASE shop.">
-      3DCGモデリングで制作したオリジナルグッズを、BASEのショップで販売しています。
+    <p class="panel-lead" data-en="Original goods are sold through two shops. Please choose the one you&rsquo;d like to visit.">
+      オリジナルグッズを2つのショップで販売しています。<br>見たいほうを選んでください。
     </p>
 
     <div class="shop-panel">
-      <article class="shop-card">
-        <p class="shop-name"><a class="js-shop-link" href="https://shop.mim-crt.com/" target="_blank" rel="noopener noreferrer">https://shop.mim-crt.com/</a></p>
-        <p class="shop-desc" data-en="A shop selling figures and goods designed and modeled in 3DCG.<br>The &ldquo;Mi&rdquo; earphone case is currently in preparation.">3DCGで設計・モデリングしたフィギュアやグッズの<span class="nowrap">販売ページ</span><br>現在は「み」イヤホンケースを準備中です。</p>
-      </article>
+      <a class="shop-card js-shop-link" data-shop="base" href="https://shop.mim-crt.com/" target="_blank" rel="noopener noreferrer">
+        <span class="shop-platform">BASE</span>
+        <span class="shop-name" data-en="3D-Printed Goods">3Dプリンター雑貨</span>
+        <span class="shop-desc" data-en="Figures and goods designed and modeled in 3DCG, then 3D printed.">3DCGで設計・モデリングした<span class="nowrap">フィギュアやグッズ</span></span>
+        <span class="shop-url">shop.mim-crt.com</span>
+      </a>
+      <a class="shop-card js-shop-link" data-shop="booth" href="https://mim-crt.booth.pm/" target="_blank" rel="noopener noreferrer">
+        <span class="shop-platform">BOOTH</span>
+        <span class="shop-name" data-en="Artwork Goods">作品関連グッズ</span>
+        <span class="shop-desc" data-en="Goods featuring my artwork and characters.">作品やキャラクターのグッズ</span>
+        <span class="shop-url">mim-crt.booth.pm</span>
+      </a>
     </div>
   </section>
 
@@ -2649,7 +2688,7 @@
   // ShopタブのショップURLのクリックをGA4のイベントとして記録
   document.querySelectorAll(".js-shop-link").forEach(function(a){
     a.addEventListener("click", function(){
-      if (typeof gtag === "function") gtag("event", "shop_click", { link_location: "portfolio_shop_tab" });
+      if (typeof gtag === "function") gtag("event", "shop_click", { link_location: "portfolio_shop_tab", shop: a.dataset.shop });
     });
   });
 </script>
