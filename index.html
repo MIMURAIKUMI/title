@@ -1083,12 +1083,10 @@
     transform:translateY(-2px);
     opacity:.8;
   }
-  .shop-platform{
-    font-size:.7rem;
-    font-weight:600;
-    letter-spacing:.16em;
-    color:#9A9A9A;
-  }
+  /* 公式ロゴ：色・縦横比は変えない。BASEは余白込みの公式画像、BOOTHは公式バナーを等倍以下で表示 */
+  .shop-logo{ display:block; max-width:100%; height:auto; }
+  .shop-logo--base{ width:150px; margin:-6px 0 -4px; }
+  .shop-logo--booth{ width:234px; margin:10px 0 11px; }
   .shop-name{
     font-size:1.05rem;
     font-weight:600;
@@ -1717,13 +1715,13 @@
 
     <div class="shop-panel">
       <a class="shop-card js-shop-link" data-shop="base" href="https://shop.mim-crt.com/" target="_blank" rel="noopener noreferrer">
-        <span class="shop-platform">BASE</span>
+        <img class="shop-logo shop-logo--base" src="icons/shop-logo-base.png" width="150" height="61" alt="BASE">
         <span class="shop-name" data-en="3D-Printed Goods">3Dプリンター雑貨</span>
         <span class="shop-desc" data-en="Figures and goods designed and modeled in 3DCG, then 3D printed.">3DCGで設計・モデリングした<span class="nowrap">フィギュアやグッズ</span></span>
         <span class="shop-url">shop.mim-crt.com</span>
       </a>
       <a class="shop-card js-shop-link" data-shop="booth" href="https://mim-crt.booth.pm/" target="_blank" rel="noopener noreferrer">
-        <span class="shop-platform">BOOTH</span>
+        <img class="shop-logo shop-logo--booth" src="https://asset.booth.pm/static-images/banner/468x60_01.png" width="468" height="60" alt="BOOTH" loading="lazy">
         <span class="shop-name" data-en="Artwork Goods">作品関連グッズ</span>
         <span class="shop-desc" data-en="Goods featuring my artwork and characters.">作品やキャラクターのグッズ</span>
         <span class="shop-url">mim-crt.booth.pm</span>
