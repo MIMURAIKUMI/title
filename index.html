@@ -1061,8 +1061,8 @@
   .shop-panel{
     display:grid;
     grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:20px;
-    max-width:720px;
+    gap:24px;
+    max-width:640px;
     margin:0 auto;
     padding:0 24px;
     box-sizing:border-box;
@@ -1071,20 +1071,17 @@
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:10px;
-    padding:28px 20px 24px;
-    background:#FFFFFF;
-    border:2px solid #F6D3E6;
-    border-radius:24px;
+    gap:8px;
+    padding:8px 12px;
     color:var(--text);
     text-align:center;
     text-decoration:none;
-    transition:transform .2s ease, border-color .2s ease;
+    transition:transform .2s ease, opacity .2s ease;
   }
   .shop-card:hover,
   .shop-card:focus-visible{
-    transform:translateY(-3px);
-    border-color:var(--accent);
+    transform:translateY(-2px);
+    opacity:.8;
   }
   .shop-platform{
     font-size:.7rem;
@@ -1113,7 +1110,7 @@
     word-break:break-all;
   }
   @media (max-width:600px){
-    .shop-panel{ grid-template-columns:1fr; gap:14px; }
+    .shop-panel{ grid-template-columns:1fr; gap:28px; }
   }
 
   /* ▼ 「App」タブ：MyTIMECAT 紹介パネル ▼
